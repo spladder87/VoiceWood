@@ -1,4 +1,4 @@
-const name='voicewood-8f9a8ac3a70c72e1'
+const name='voicewood-6a0eb981bbad4752'
 const paths=["app.js","style.css","index.html","grid/index.html","q/index.html","q/maker.html"]
 self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(paths)))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('voicewood-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))

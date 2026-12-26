@@ -155,9 +155,12 @@ async function play(a) {
     " kbit/s · " +
     a.length +
     " B";
+  $("message").before($("player"));
   $("player").hidden = false;
 }
 async function audio(blob) {
+  samples = null;
+  refresh();
   if (blob.size > 32000000) throw Error();
   context ??= new AudioContext();
   const decoded = await context.decodeAudioData(await blob.arrayBuffer());
@@ -236,7 +239,8 @@ async function make() {
   );
   await play(a);
   $("output").hidden = false;
-  $("output").scrollIntoView();
+  $("output").before($("player"));
+  $("player").scrollIntoView();
 }
 action("make", make);
 action("demo", async () => {
@@ -283,6 +287,7 @@ async function scan(img, w, h) {
   const image = ctx.getImageData(0, 0, c.width, c.height);
   c.width = 1;
   if (isGrid) {
+    if (fields.size >= 11) fields.clear();
     for (const f of readGrid(image)) {
       const first = fields.values().next().value;
       if (
@@ -363,6 +368,9 @@ action("camera", async () => {
   }
 });
 async function fragment() {
+  $("audio").pause();
+  $("player").hidden = true;
+  msg("");
   if (location.hash)
     try {
       await play(parse(location.hash));

@@ -47,3 +47,14 @@ Open http://localhost:3000/ and test both readers. Commit generated docs togethe
 ## License
 
 MIT for original code. See [LICENSE](LICENSE) and [third-party notices](docs/licenses.txt).
+
+## Verification
+
+Run the server above, install Playwright, Pillow and zxing-cpp with Python 3.12, then run:
+
+    python -m playwright install chromium
+    python browser_test.py http://localhost:3000/
+
+The browser test verifies synthetic PNG and SVG round trips, independently checks QR payload URLs, decodes WAV, combines cropped images with one tile missing, tests a perspective transform and checks HTTP requests. It uses Chromium's offline switch. The GitHub Actions workflow runs separately from GitHub Pages. Pages publishes committed docs on pushes to main regardless of test status.
+
+See [engineering notes and physical test protocol](RESEARCH.md).
