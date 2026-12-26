@@ -1,0 +1,21 @@
+{
+  "name": "voicewood",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@zxing/library": "^0.21.3",
+    "jsqr": "^1.4.0",
+    "libopus-wasm": "^0.5.2",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}
